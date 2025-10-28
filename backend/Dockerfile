@@ -18,13 +18,13 @@ COPY --chown=ajays:ajays start.sh /home/ajays/start.sh
 
 RUN chmod +x /home/ajays/start.sh
 
-COPY --chown=ajays:ajays pom.xml.json /home/ajays/pom.xml.json
+COPY --chown=ajays:ajays pom.xml /home/ajays/pom.xml
 
 # Switch to non-root user
 USER 10002
 
 
-RUN cd /home/ajays && mvn clean install -DskipTests && rm pom.xml.json
+RUN cd /home/ajays && mvn clean install -DskipTests && rm pom.xml
 
 # Expose the port will use
 EXPOSE 3001
